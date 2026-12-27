@@ -1,7 +1,7 @@
 <div align="center">
   <img src="public/icon-512.png" width="160"/>
   <h1>UNSHUFFLE</h1>
-  <a href="https://unshuffle.arm.re"><img src="https://img.shields.io/badge/play-unshuffle.arm.re-lightgrey.svg?style=for-the-badge"/></a>
+  <a href="https://unshuffle.arm.re"><img src=".github/play.svg" alt="Play" height="48"/></a>
 </div>
 
 <br>

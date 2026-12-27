@@ -1,7 +1,7 @@
 <div align="center">
   <img src="public/icon-512.png" width="160"/>
   <h1>UNSHUFFLE</h1>
-  <a href="https://unshuffle.arm.re"><img src=".github/play.svg" alt="Play at unshuffle.arm.re"/></a>
+  <a href="https://unshuffle.arm.re"><img src=".github/badge.svg" alt="Play at unshuffle.arm.re"/></a>
 </div>
 
 <br>

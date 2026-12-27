@@ -64,6 +64,7 @@ export default {
     },
     noAccount: 'Без аккаунта, прямо в браузере',
     deezer: 'Отрывки песен — из Deezer',
+    maker: 'Эксперимент от',
   },
   profile: {
     /** Screen-reader label of the avatar button (opens the avatar / colour picker). */

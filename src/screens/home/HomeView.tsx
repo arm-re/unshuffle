@@ -8,6 +8,7 @@ import { MAX_PLAYERS, ROOM_CODE_LENGTH } from '../../game/constants'
 import type { PlayerProfile } from '../../game/types'
 import { tm, type Msg } from '../../i18n'
 import { rich, useT } from '../../i18n/react'
+import { ArmReLogo } from '../../components/brand'
 import { Button, CodeInput, Icon, LanguagePicker, Logo, Panel, cn, shakeElement, useCanHover, useMediaQuery, type IconName } from '../../components/ui'
 import { HowToPlay } from './HowToPlay'
 import { ProfileCard, type ProfilePatch } from './ProfileCard'
@@ -294,7 +295,7 @@ export function HomeView({
           </div>
         </main>
 
-        <footer className="flex shrink-0 items-center justify-center gap-x-5 pt-4 text-[11px] font-semibold text-ink-400 lg:pt-6">
+        <footer className="flex shrink-0 flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-4 text-[11px] font-semibold text-ink-400 lg:pt-6">
           <FooterItem icon="users" desktopOnly>
             {t('home.footer.players', { count: MAX_PLAYERS })}
           </FooterItem>
@@ -302,6 +303,10 @@ export function HomeView({
             {t('home.footer.noAccount')}
           </FooterItem>
           <FooterItem icon="music">{t('home.footer.deezer')}</FooterItem>
+          <a href="https://arm.re" target="_blank" rel="noopener" className="-my-3 inline-flex items-center gap-1.5 py-3 transition-colors hover:text-white">
+            {t('home.footer.maker')}
+            <ArmReLogo className="h-3.5 w-auto" />
+          </a>
         </footer>
       </div>
 

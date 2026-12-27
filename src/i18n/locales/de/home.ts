@@ -38,6 +38,7 @@ export default {
     },
     noAccount: 'Ohne Account, direkt im Browser',
     deezer: 'Hörproben von Deezer',
+    maker: 'Ein Experiment von',
   },
   profile: {
     changeAvatar: 'Avatar und Farbe ändern',

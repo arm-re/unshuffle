@@ -45,6 +45,7 @@ export default {
     },
     noAccount: 'アカウント不要・ブラウザで遊べる',
     deezer: '楽曲プレビューはDeezerから',
+    maker: '制作',
   },
   profile: {
     changeAvatar: 'アバターとカラーを変更',

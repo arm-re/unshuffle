@@ -40,6 +40,7 @@ export default {
     },
     noAccount: '계정 없이 브라우저에서 바로',
     deezer: 'Deezer 음원 미리 듣기',
+    maker: '만든 곳',
   },
   profile: {
     changeAvatar: '아바타와 색상 바꾸기',

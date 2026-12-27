@@ -86,6 +86,45 @@ const tag = (name: 'link' | 'meta', attrs: Record<string, string | boolean>): Ht
   injectTo: 'head',
 })
 
+/** What search engines read about the game. Only what is true: no votes or reviews. */
+const structuredData = (site: string): string =>
+  JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebSite', name: 'UNSHUFFLE', url: site },
+      {
+        '@type': ['VideoGame', 'WebApplication'],
+        name: 'UNSHUFFLE',
+        url: site,
+        image: new URL(OG_IMAGE, site).href,
+        genre: ['Music', 'Party'],
+        playMode: ['https://schema.org/SinglePlayer', 'https://schema.org/MultiPlayer'],
+        numberOfPlayers: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 10 },
+        gamePlatform: 'Web browser',
+        applicationCategory: 'GameApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' },
+        publisher: { '@type': 'Organization', name: 'arm.re', url: 'https://arm.re/' },
+      },
+    ],
+  })
+
+/** robots.txt and sitemap.xml, which need the public address. */
+function searchFiles(env: Env): Plugin {
+  const site = siteUrl(env)
+  return {
+    name: 'unshuffle:search-files',
+    apply: 'build',
+    generateBundle() {
+      if (!site) return
+      const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${site}</loc></url></urlset>\n`
+      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap })
+      this.emitFile({ type: 'asset', fileName: 'robots.txt', source: `User-agent: *\nAllow: /\n\nSitemap: ${new URL('sitemap.xml', site).href}\n` })
+    },
+  }
+}
+
 function headTags(env: Env): Plugin {
   const signaling = signalingOrigin(env)
   const turn = originOf(read(env, 'VITE_TURN_CREDENTIALS_URL'))
@@ -123,8 +162,12 @@ function headTags(env: Env): Plugin {
         tags.push(tag('meta', { property: 'og:image:type', content: 'image/jpeg' }))
         tags.push(tag('meta', { property: 'og:image:width', content: '1200' }))
         tags.push(tag('meta', { property: 'og:image:height', content: '630' }))
-        tags.push(tag('meta', { property: 'og:image:alt', content: 'UNSHUFFLE — la hit è stata fatta a pezzi. Rimettila in ordine.' }))
-        if (site) tags.push(tag('meta', { property: 'og:url', content: site }))
+        tags.push(tag('meta', { property: 'og:image:alt', content: 'UNSHUFFLE. The hit is in pieces: a row of shuffled song tiles.' }))
+        if (site) {
+          tags.push(tag('meta', { property: 'og:url', content: site }))
+          tags.push(tag('link', { rel: 'canonical', href: site }))
+          tags.push({ tag: 'script', attrs: { type: 'application/ld+json' }, children: structuredData(site), injectTo: 'head' })
+        }
         return tags
       },
     },
@@ -133,10 +176,13 @@ function headTags(env: Env): Plugin {
 
 // Static SPA: relative base so the build can be hosted from any sub-path
 // (GitHub Pages, Netlify, S3, a plain folder...).
-export default defineConfig(({ mode }) => ({
-  base: './',
-  plugins: [react(), tailwindcss(), headTags(loadEnv(mode, process.cwd(), 'VITE_'))],
-  worker: { format: 'es' },
-  build: { target: 'es2022', sourcemap: true },
-  server: { host: true },
-}))
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), 'VITE_')
+  return {
+    base: './',
+    plugins: [react(), tailwindcss(), headTags(env), searchFiles(env)],
+    worker: { format: 'es' },
+    build: { target: 'es2022', sourcemap: true },
+    server: { host: true },
+  }
+})

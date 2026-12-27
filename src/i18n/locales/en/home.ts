@@ -60,6 +60,8 @@ export default {
     },
     noAccount: 'No sign-up, right in your browser',
     deezer: 'Music previews from Deezer',
+    /** Followed by the arm.re logo, which links to the site. */
+    maker: 'An experiment by',
   },
   profile: {
     /** Screen-reader label of the avatar button (opens the avatar / color picker). */

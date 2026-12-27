@@ -1,8 +1,8 @@
 {
   "name": "UNSHUFFLE",
   "short_name": "UNSHUFFLE",
-  "description": "La hit è stata fatta a pezzi. Rimettila in ordine prima degli altri. Party game musicale multiplayer, dal browser.",
-  "lang": "it",
+  "description": "The hit is in pieces. Put it back together before everyone else.",
+  "lang": "en",
   "dir": "ltr",
   "start_url": "./",
   "scope": "./",

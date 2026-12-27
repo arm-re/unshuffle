@@ -58,6 +58,7 @@ export default {
     },
     noAccount: '无需注册，打开浏览器就能玩',
     deezer: '音乐试听由 Deezer 提供',
+    maker: '出品',
   },
   profile: {
     /** Screen-reader label of the avatar button (opens the avatar / colour picker). */

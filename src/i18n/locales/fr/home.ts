@@ -60,6 +60,7 @@ export default {
     },
     noAccount: 'Sans compte, on joue dans le navigateur',
     deezer: 'Extraits musicaux fournis par Deezer',
+    maker: 'Une expérience signée',
   },
   profile: {
     /** Screen-reader label of the avatar button (opens the avatar / colour picker). */

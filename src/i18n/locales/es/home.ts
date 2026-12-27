@@ -47,6 +47,7 @@ export default {
     },
     noAccount: 'Sin registro: se juega en el navegador',
     deezer: 'Vistas previas musicales de Deezer',
+    maker: 'Un experimento de',
   },
   profile: {
     changeAvatar: 'Cambiar avatar y color',

@@ -58,6 +58,7 @@ export default {
     },
     noAccount: 'Nessun account, si gioca nel browser',
     deezer: 'Anteprime musicali da Deezer',
+    maker: 'Un esperimento di',
   },
   profile: {
     /** Screen-reader label of the avatar button (opens the avatar / colour picker). */

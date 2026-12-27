@@ -10,6 +10,8 @@
 >
 > Each round cuts a song into pieces and shuffles them. Listen, drag them back into order and lock in before everyone else.
 
+![The UNSHUFFLE wordmark above a row of shuffled song tiles](.github/cover.webp)
+
 ## Overview
 
 One player creates a room and picks a Deezer playlist, the others join with a code, a link or a QR code.
